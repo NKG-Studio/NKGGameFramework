@@ -2,3 +2,6 @@
 	path = externals/odin-serializer
 	url = https://github.com/wqaetly/OdinSerializerForNetCore.git
 	branch = nkg/net10-standalone
+[submodule "externals/regoap"]
+	path = externals/regoap
+	url = https://github.com/luxkun/ReGoap.git
