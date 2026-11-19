@@ -13,6 +13,8 @@ NKGGameFramework 是一个不依赖具体游戏引擎的 C# 游戏框架底层�
 - `Core`：模块、事件、对象池、内存池、FSM/Procedure、Timer、RuntimeContext。
 - `Ecs`：World/Scene 隔离、EntityRef 版本校验、typed query、CommandBuffer、System 生命周期、组件结构变化回调。
 - `Gameplay`：引擎无关 GameplayTag、行为树、Skill/Buff 运行时，包含 UE 风格层级标签、事件驱动行为树、技能书、CD、技能效果、Buff 叠层/刷新/生命周期和 ECS 更新系统。
+- `Gameplay.Goap`：`GoapPlanner<TFact,TStep>` 以布尔事实、目标和带代价的候选动作规划，只返回第一步，不执行动作或推进时钟。依赖固定版本的 [ReGoap](https://github.com/luxkun/ReGoap/tree/69eeea4a5489506b2e0d3f2db4a02c288d8d38fa)（`externals/regoap` 嵌套子模块）；`src/ReGoap` 仅编译其 Core、Planner 和 Utilities，保留 Apache-2.0 许可证，不引入 Unity/Godot 适配层。
+  使用 ECS 时可以给实体挂 `GoapAgentComponent<TKey,TStep>`，通过 `ref entity.Get<...>()` 在一次决策机会调用 `Decide`。键必须覆盖影响选择的决策域、事实和成本；相同键复用动作，执行时仍需读取实际目标。这是值组件，不注册额外的逐帧系统，也不为每个实体创建规划器。
 - `Nodes`：引擎无关节点图底座，提供可变节点图、节点/端口/连线、静态属性端口、动态端口、类型约束、Override 连接、事件、撤销重做、定义校验和拓扑遍历，可供技能图、行为图、可视化编辑器或调试工具复用。
 - `Runtime`：Asset、Scene、Audio、UI、Config、Localization、Presentation 等引擎无关接口。
 - `Runtime.MVVM`：ViewModel、可绑定值、BindingSet 和 UI adapter 可接入的绑定目标。

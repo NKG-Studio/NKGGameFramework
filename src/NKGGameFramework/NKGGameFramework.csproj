@@ -10,6 +10,7 @@
     <PackageReference Include="UniTask" Version="2.5.11" />
 
     <ProjectReference Include="..\..\externals\odin-serializer\OdinSerializer\OdinSerializerNetCore.csproj" />
+    <ProjectReference Include="..\ReGoap\ReGoap.csproj" />
   </ItemGroup>
 
 </Project>
