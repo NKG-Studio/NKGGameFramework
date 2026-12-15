@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="docs/assets/nkg-icon-master.png" alt="NKGGameFramework · GF" width="360" />
-</p>
+![Game Framework 概念图：C# 游戏框架，一套核心，接入不同引擎](docs/assets/concept.webp)
 
 # NKGGameFramework
 
