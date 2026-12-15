@@ -1,4 +1,4 @@
-![Game Framework 概念图：C# 游戏框架，一套核心，接入不同引擎](docs/assets/concept.webp)
+![NKGGameFramework 架构概念图：通用 C# 核心通过适配层连接不同游戏引擎，图标示意扩展方向，不代表已提供完整适配](docs/assets/concept.webp)
 
 # NKGGameFramework
 
