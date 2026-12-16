@@ -124,7 +124,7 @@ export function ComponentGraphCanvas({
           nodeTypes={componentNodeTypes}
           defaultEdgeOptions={{
             type: 'smoothstep',
-            markerEnd: { type: MarkerType.ArrowClosed, color: '#d17a22' },
+            markerEnd: { type: MarkerType.ArrowClosed, color: '#e58250' },
           }}
           fitView
           fitViewOptions={{ padding: 0.18 }}
@@ -137,7 +137,7 @@ export function ComponentGraphCanvas({
           zoomOnPinch
           proOptions={{ hideAttribution: true }}
         >
-          <Background color="#2f3135" gap={18} size={1} />
+          <Background color="#484e5d" gap={18} size={1} />
           <Controls showInteractive={false} />
         </ReactFlow>
       ) : (

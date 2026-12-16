@@ -1,19 +1,22 @@
 :root {
-  --bg: #151515;
-  --panel: #1f2023;
-  --panel-2: #26282c;
-  --panel-3: #1a1b1e;
-  --border: #3a3d41;
-  --border-soft: #2f3135;
-  --text: #d6d6d6;
-  --text-strong: #f0f0f0;
-  --muted: #9aa0a6;
-  --muted-2: #777d84;
-  --accent: #ffb454;
-  --accent-2: #d17a22;
-  --selection: #263f60;
-  --danger: #e06c75;
-  --shadow: rgba(0, 0, 0, 0.36);
+  color-scheme: dark;
+  --bg: #17181d;
+  --panel: rgb(44 48 60 / 70%);
+  --panel-2: #282c37;
+  --panel-3: rgb(12 14 20 / 42%);
+  --border: rgb(255 255 255 / 16%);
+  --border-soft: rgb(255 255 255 / 9%);
+  --text: #ebedf4;
+  --text-strong: #fff;
+  --muted: #b8bdca;
+  --muted-2: #9fa3b1;
+  --accent: #ff975f;
+  --accent-2: #e58250;
+  --selection: rgb(255 151 95 / 17%);
+  --danger: #ef8088;
+  --shadow: rgb(0 0 0 / 18%);
+  --radius: 5px;
+  --frost: blur(16px) saturate(120%);
   color: var(--text);
   background: var(--bg);
   font-family:
@@ -40,7 +43,7 @@
 
 *::-webkit-scrollbar-thumb {
   border: 2px solid #1b1c1f;
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: #555b62;
 }
 
@@ -89,8 +92,26 @@ button {
   height: 100vh;
   padding: 8px;
   overflow: hidden;
-  background: var(--bg);
+  background:
+    radial-gradient(ellipse at top left, #40313c99, transparent 56%),
+    radial-gradient(ellipse at top right, #263d58a6, transparent 62%),
+    linear-gradient(145deg, #1a2330, var(--bg) 58%, #241e29);
   color: var(--text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.topbar,
+.dump-timeline,
+.toast-notice,
+.dockview-theme-va-night .dv-groupview,
+.component-flow .react-flow__controls {
+  backdrop-filter: var(--frost);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 16px var(--shadow);
 }
 
 .topbar {
@@ -99,15 +120,19 @@ button {
   justify-content: space-between;
   gap: 10px;
   flex: 0 0 auto;
-  min-height: 38px;
-  padding: 0 0 7px;
+  min-height: 42px;
+  margin-bottom: 6px;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  background: var(--panel);
 }
 
 .brand {
   display: flex;
   align-items: center;
   gap: 8px;
-  min-width: 210px;
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
 
 .brand svg,
@@ -171,7 +196,7 @@ h2 {
   min-width: 0;
   height: 28px;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius);
   padding: 0 8px;
   outline: 0;
   background: var(--panel-3);
@@ -195,12 +220,12 @@ h2 {
   display: flex;
   align-items: center;
   gap: 7px;
-  width: min(300px, 34vw);
-  min-width: 180px;
+  width: clamp(144px, calc(100vw - 1250px), 300px);
+  min-width: 0;
   height: 28px;
   padding: 0 8px;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius);
   background: var(--panel-3);
 }
 
@@ -231,7 +256,7 @@ h2 {
   height: 26px;
   padding: 0 7px;
   border: 1px solid var(--border-soft);
-  border-radius: 4px;
+  border-radius: var(--radius);
   background: var(--panel-3);
 }
 
@@ -263,7 +288,7 @@ h2 {
   gap: 6px;
   min-width: 0;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius);
   background: var(--panel);
   color: var(--text);
 }
@@ -271,7 +296,7 @@ h2 {
 .icon-button,
 .primary-button {
   height: 28px;
-  padding: 0 9px;
+  padding: 0 6px;
   font-size: 11px;
 }
 
@@ -301,7 +326,7 @@ h2 {
 
 .icon-button.active {
   border-color: var(--accent-2);
-  background: #24252b;
+  background: var(--selection);
   color: var(--text-strong);
 }
 
@@ -312,20 +337,21 @@ h2 {
 
 .primary-button {
   border-color: var(--accent-2);
-  background: #3a2a17;
-  color: var(--text-strong);
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
 }
 
 .primary-button:hover {
   border-color: var(--accent);
-  background: #4a3216;
+  background: #ffae82;
 }
 
 .error-banner {
   margin-bottom: 8px;
   padding: 7px 9px;
   border: 1px solid #8b4e42;
-  border-radius: 6px;
+  border-radius: var(--radius);
   background: #2d1b1d;
   color: #f0a0a7;
   font-size: 12px;
@@ -346,8 +372,8 @@ h2 {
   width: min(560px, calc(100vw - 32px));
   padding: 10px 12px;
   border: 1px solid #3f7556;
-  border-radius: 6px;
-  background: #17241d;
+  border-radius: var(--radius);
+  background: rgb(22 48 36 / 88%);
   box-shadow: 0 8px 22px var(--shadow);
   color: #bdeccf;
   font-size: 12px;
@@ -373,8 +399,8 @@ h2 {
   margin-bottom: 8px;
   padding: 8px 10px 10px;
   border: 1px solid var(--border);
-  border-radius: 6px;
-  background: #18191c;
+  border-radius: var(--radius);
+  background: var(--panel);
 }
 
 .dump-timeline-header {
@@ -445,8 +471,8 @@ h2 {
   width: 46px;
   padding: 2px 6px;
   border: 1px solid var(--border-soft);
-  border-radius: 4px;
-  background: #202226;
+  border-radius: var(--radius);
+  background: var(--panel-3);
   color: var(--muted);
   font-size: 10px;
   text-align: center;
@@ -476,7 +502,7 @@ h2 {
   min-height: 132px;
   min-width: 0;
   border: 1px solid var(--border-soft);
-  border-radius: 4px;
+  border-radius: var(--radius);
   overflow: hidden;
   background: #121316;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
@@ -486,7 +512,7 @@ h2 {
   position: relative;
   display: block;
   border-right: 1px solid var(--border-soft);
-  background: #15161a;
+  background: var(--bg);
   color: var(--muted-2);
   font-size: 10px;
 }
@@ -626,7 +652,7 @@ h2 {
   top: 0;
   bottom: 0;
   width: 0;
-  border-left: 1px solid #f5b04f;
+  border-left: 1px solid var(--accent);
   pointer-events: none;
   transform: translateX(-0.5px);
   z-index: 2;
@@ -635,8 +661,6 @@ h2 {
 .dock-workspace {
   flex: 1 1 auto;
   min-height: 0;
-  border: 1px solid var(--border);
-  background: var(--panel-3);
 }
 
 .dockview-theme-va-night {
@@ -645,24 +669,24 @@ h2 {
   --dv-paneview-active-outline-color: var(--accent);
   --dv-tabs-and-actions-container-font-size: 11px;
   --dv-tabs-and-actions-container-height: 28px;
-  --dv-drag-over-background-color: rgba(255, 180, 84, 0.16);
+  --dv-drag-over-background-color: rgba(255, 151, 95, 0.16);
   --dv-drag-over-border-color: var(--accent);
   --dv-tabs-container-scrollbar-color: #555b62;
-  --dv-icon-hover-background-color: rgba(255, 180, 84, 0.12);
-  --dv-floating-box-shadow: 0 16px 34px var(--shadow);
+  --dv-icon-hover-background-color: rgba(255, 151, 95, 0.12);
+  --dv-floating-box-shadow: 0 6px 22px var(--shadow);
   --dv-floating-border: 1px solid var(--border);
   --dv-overlay-z-index: 999;
   --dv-tab-font-size: 11px;
-  --dv-border-radius: 0;
+  --dv-border-radius: var(--radius);
   --dv-tab-margin: 0;
   --dv-sash-color: transparent;
-  --dv-active-sash-color: rgba(255, 180, 84, 0.34);
+  --dv-active-sash-color: rgba(255, 151, 95, 0.34);
   --dv-active-sash-transition-duration: 0.08s;
   --dv-active-sash-transition-delay: 0s;
-  --dv-spacing-padding: 0;
-  --dv-tab-border-radius: 0;
-  --dv-sash-border-radius: 0;
-  --dv-dropdown-border-radius: 2px;
+  --dv-spacing-padding: 3px;
+  --dv-tab-border-radius: var(--radius);
+  --dv-sash-border-radius: var(--radius);
+  --dv-dropdown-border-radius: var(--radius);
   --dv-tab-close-icon-size: 12px;
   --dv-floating-group-border: 1px solid var(--border);
   --dv-drag-over-border: 1px solid var(--accent);
@@ -670,14 +694,14 @@ h2 {
   --dv-floating-titlebar-height: 24px;
   --dv-floating-titlebar-background-color: var(--panel-2);
   --dv-floating-titlebar-border-bottom: 1px solid var(--border);
-  --dv-group-view-background-color: var(--panel-3);
+  --dv-group-view-background-color: transparent;
   --dv-tabs-and-actions-container-background-color: var(--panel-2);
-  --dv-activegroup-visiblepanel-tab-background-color: var(--panel);
-  --dv-activegroup-hiddenpanel-tab-background-color: #232428;
-  --dv-inactivegroup-visiblepanel-tab-background-color: #202125;
-  --dv-inactivegroup-hiddenpanel-tab-background-color: #202125;
+  --dv-activegroup-visiblepanel-tab-background-color: var(--selection);
+  --dv-activegroup-hiddenpanel-tab-background-color: transparent;
+  --dv-inactivegroup-visiblepanel-tab-background-color: transparent;
+  --dv-inactivegroup-hiddenpanel-tab-background-color: transparent;
   --dv-tab-divider-color: var(--border-soft);
-  --dv-activegroup-visiblepanel-tab-color: var(--text-strong);
+  --dv-activegroup-visiblepanel-tab-color: var(--accent);
   --dv-activegroup-hiddenpanel-tab-color: var(--muted);
   --dv-inactivegroup-visiblepanel-tab-color: var(--muted);
   --dv-inactivegroup-hiddenpanel-tab-color: var(--muted-2);
@@ -688,6 +712,7 @@ h2 {
 .dockview-theme-va-night .dv-groupview {
   border: 1px solid var(--border-soft);
   background: var(--panel);
+  overflow: hidden;
 }
 
 .dockview-theme-va-night .dv-groupview.dv-active-group {
@@ -705,16 +730,16 @@ h2 {
 }
 
 .dockview-theme-va-night .dv-content-container {
-  background: var(--panel);
+  background: transparent;
 }
 
 .dockview-theme-va-night .dv-sash:hover,
 .dockview-theme-va-night .dv-sash.active {
-  background: rgba(255, 180, 84, 0.22);
+  background: rgba(255, 151, 95, 0.22);
 }
 
 .dockview-theme-va-night .dv-drop-target-anchor {
-  background: rgba(255, 180, 84, 0.18);
+  background: rgba(255, 151, 95, 0.18);
   outline: 1px solid var(--accent);
 }
 
@@ -726,9 +751,8 @@ h2 {
   height: 100%;
   min-width: 0;
   min-height: 0;
-  padding: 8px;
+  padding: 7px;
   overflow: auto;
-  background: var(--panel);
 }
 
 .components-dock-panel {
@@ -737,8 +761,7 @@ h2 {
 }
 
 .dump-analysis-panel {
-  gap: 10px;
-  background: var(--panel);
+  gap: 7px;
 }
 
 .dump-report-heading,
@@ -777,7 +800,7 @@ h2 {
 .dump-report-metric,
 .dump-report-section {
   border: 1px solid var(--border-soft);
-  border-radius: 6px;
+  border-radius: var(--radius);
   background: var(--panel-3);
 }
 
@@ -807,7 +830,7 @@ h2 {
 }
 
 .dump-report-metric.payload {
-  border-color: rgba(255, 180, 84, 0.42);
+  border-color: rgba(255, 151, 95, 0.42);
 }
 
 .dump-report-metric.structured {
@@ -837,7 +860,7 @@ h2 {
   height: 16px;
   overflow: hidden;
   border: 1px solid var(--border-soft);
-  border-radius: 4px;
+  border-radius: var(--radius);
   background: #15171a;
 }
 
@@ -885,7 +908,7 @@ h2 {
   flex: 0 0 auto;
   width: 18px;
   height: 18px;
-  border-radius: 4px;
+  border-radius: var(--radius);
   background: var(--panel-2);
   color: var(--muted);
   font-size: 10px;
@@ -908,7 +931,7 @@ h2 {
 .dump-rank-bar {
   height: 5px;
   overflow: hidden;
-  border-radius: 3px;
+  border-radius: var(--radius);
   background: #15171a;
 }
 
@@ -949,7 +972,7 @@ h2 {
 .detail-pane {
   min-width: 0;
   border: 1px solid var(--border-soft);
-  border-radius: 4px;
+  border-radius: var(--radius);
   background: var(--panel);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
 }
@@ -985,7 +1008,7 @@ h2 {
   min-height: 24px;
   padding: 4px 6px;
   border: 1px solid var(--border-soft);
-  border-radius: 4px;
+  border-radius: var(--radius);
   background: var(--panel-3);
 }
 
@@ -1037,7 +1060,7 @@ h2 {
   width: 100%;
   min-width: 0;
   border: 1px solid var(--border-soft);
-  border-radius: 4px;
+  border-radius: var(--radius);
   background: var(--panel-3);
 }
 
@@ -1153,11 +1176,11 @@ h2 {
 }
 
 .module-table .compact-row {
-  grid-template-columns: 52px minmax(150px, 1fr) 58px 54px;
+  grid-template-columns: 38px minmax(70px, 1fr) 48px 46px;
 }
 
 .procedure-table .compact-row {
-  grid-template-columns: 52px minmax(120px, 1fr) minmax(90px, 0.8fr) 54px;
+  grid-template-columns: 38px minmax(64px, 1fr) minmax(60px, 0.8fr) 46px;
 }
 
 .procedure-row {
@@ -1173,11 +1196,11 @@ h2 {
 }
 
 .system-table .compact-row {
-  grid-template-columns: 52px minmax(150px, 1fr) 58px;
+  grid-template-columns: 34px minmax(80px, 1fr) 44px;
 }
 
 .store-table .compact-row {
-  grid-template-columns: minmax(150px, 1fr) 50px minmax(80px, 0.8fr);
+  grid-template-columns: minmax(80px, 1fr) 40px minmax(46px, 0.5fr);
 }
 
 .status-chip,
@@ -1189,7 +1212,7 @@ h2 {
   max-width: 100%;
   padding: 1px 6px;
   border: 1px solid var(--border-soft);
-  border-radius: 999px;
+  border-radius: var(--radius);
   background: var(--panel-2);
   color: var(--muted);
   font-size: 10px;
@@ -1198,7 +1221,7 @@ h2 {
 
 .status-chip.active {
   border-color: var(--accent-2);
-  background: #3a2a17;
+  background: var(--selection);
   color: var(--accent);
 }
 
@@ -1232,7 +1255,7 @@ h2 {
 
 .entity-row {
   display: grid;
-  grid-template-columns: 56px minmax(180px, 1fr) 52px 52px;
+  grid-template-columns: 44px minmax(0, 1fr) 44px 44px;
   align-items: center;
   gap: 8px;
   height: 28px;
@@ -1314,7 +1337,7 @@ button.entity-row:hover,
   gap: 5px;
   padding: 7px;
   border: 1px solid var(--border-soft);
-  border-radius: 5px;
+  border-radius: var(--radius);
   background: var(--panel-3);
 }
 
@@ -1364,8 +1387,8 @@ button.entity-row:hover,
   min-height: 0;
   overflow: hidden;
   border: 0;
-  border-radius: 0;
-  background: var(--bg);
+  border-radius: var(--radius);
+  background: var(--panel-3);
 }
 
 .component-flow .react-flow__pane {
@@ -1378,19 +1401,20 @@ button.entity-row:hover,
 
 .component-flow .react-flow__controls {
   border: 1px solid var(--border);
-  box-shadow: none;
+  overflow: hidden;
+  background: var(--panel);
 }
 
 .component-flow .react-flow__controls-button {
-  width: 24px;
-  height: 24px;
-  border-bottom: 1px solid var(--border);
-  background: var(--panel);
+  width: 28px;
+  height: 28px;
+  border-bottom: 1px solid var(--border-soft);
+  background: transparent;
   color: var(--text);
 }
 
 .component-flow .react-flow__controls-button:hover {
-  background: #332817;
+  background: var(--selection);
 }
 
 .component-flow .react-flow__controls-button svg {
@@ -1439,7 +1463,7 @@ button.entity-row:hover,
   height: 92px;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: var(--radius);
   background: var(--panel);
   color: var(--text);
   text-align: left;
@@ -1459,7 +1483,7 @@ button.component-flow-node:hover {
 .component-flow-node.selected {
   border-color: var(--accent);
   box-shadow:
-    0 0 0 1px rgba(255, 180, 84, 0.32),
+    0 0 0 1px rgba(255, 151, 95, 0.32),
     0 14px 26px var(--shadow);
 }
 
@@ -1473,7 +1497,7 @@ button.component-flow-node:hover {
 .component-flow-node.selected.search-match {
   border-color: var(--accent);
   box-shadow:
-    0 0 0 1px rgba(255, 180, 84, 0.34),
+    0 0 0 1px rgba(255, 151, 95, 0.34),
     0 0 0 3px rgba(109, 198, 255, 0.18),
     0 14px 26px var(--shadow);
 }
@@ -1503,7 +1527,7 @@ button.component-flow-node:hover {
   flex: 0 0 auto;
   border-radius: 999px;
   background: var(--accent);
-  box-shadow: 0 0 0 3px rgba(255, 180, 84, 0.1);
+  box-shadow: 0 0 0 3px rgba(255, 151, 95, 0.1);
 }
 
 .component-node-status.error {
@@ -1528,7 +1552,7 @@ button.component-flow-node:hover {
   min-height: 38px;
   padding: 7px 122px 7px 9px;
   border-bottom: 1px solid var(--border-soft);
-  background: linear-gradient(180deg, #292b30, #202124);
+  background: var(--panel-2);
 }
 
 .component-node-icon {
@@ -1536,9 +1560,9 @@ button.component-flow-node:hover {
   place-items: center;
   width: 24px;
   height: 24px;
-  border: 1px solid #5b4a2f;
-  border-radius: 5px;
-  background: #332817;
+  border: 1px solid rgb(255 151 95 / 32%);
+  border-radius: var(--radius);
+  background: var(--selection);
   color: var(--accent);
   font-size: 12px;
   font-weight: 800;
@@ -1630,7 +1654,7 @@ button.component-flow-node:hover {
   min-height: 28px;
   padding: 0 9px;
   border: 1px solid var(--border);
-  border-radius: 5px;
+  border-radius: var(--radius);
   background: var(--panel);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
 }
@@ -1649,8 +1673,8 @@ button.component-flow-node:hover {
   place-items: center;
   min-width: 18px;
   height: 18px;
-  border-radius: 999px;
-  background: #332817;
+  border-radius: var(--radius);
+  background: var(--selection);
   color: var(--accent);
   font-size: 10px;
   font-weight: 700;
@@ -1666,7 +1690,7 @@ button.component-flow-node:hover {
 
 .field-group {
   border: 1px solid var(--border-soft);
-  border-radius: 4px;
+  border-radius: var(--radius);
   background: var(--panel);
 }
 
@@ -1717,7 +1741,7 @@ button.component-flow-node:hover {
   min-width: 0;
   height: 24px;
   border: 1px solid var(--border);
-  border-radius: 3px;
+  border-radius: var(--radius);
   padding: 0 7px;
   background: var(--bg);
   color: var(--text);
@@ -1782,8 +1806,8 @@ button.component-flow-node:hover {
   align-items: center;
   gap: 8px;
   flex: 0 0 auto;
-  min-height: 48px;
-  padding: 8px;
+  min-height: 40px;
+  padding: 6px 7px;
   border-bottom: 1px solid var(--border-soft);
   background: var(--panel-2);
 }
@@ -1951,7 +1975,7 @@ button.component-flow-node:hover {
   }
 
   .entity-row {
-    grid-template-columns: 50px minmax(120px, 1fr) 44px 44px;
+    grid-template-columns: 36px minmax(0, 1fr) 36px 36px;
   }
 
   .entity-table {

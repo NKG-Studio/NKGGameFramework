@@ -2384,7 +2384,7 @@ function createDefaultDockLayout(api: DockviewApi) {
     id: DEFAULT_INSPECTOR_PANEL_ID,
     title: 'Inspector',
     component: 'inspector',
-    initialWidth: 380,
+    initialWidth: 312,
     params: {
       inspectorId: DEFAULT_INSPECTOR_PANEL_ID,
     },
@@ -2421,10 +2421,10 @@ function createDefaultDockLayout(api: DockviewApi) {
 }
 
 function applyDefaultDockSizing(api: DockviewApi) {
-  const navigationWidth = Math.min(540, Math.max(420, Math.round(api.width * 0.27)));
-  const inspectorWidth = Math.min(460, Math.max(340, Math.round(api.width * 0.22)));
-  const diagnosticsHeight = Math.min(520, Math.max(260, Math.round(api.height * 0.42)));
-  const mainWidth = Math.max(520, api.width - navigationWidth - inspectorWidth);
+  const navigationWidth = Math.min(380, Math.max(256, Math.round(api.width * 0.23)));
+  const inspectorWidth = Math.min(380, Math.max(268, Math.round(api.width * 0.23)));
+  const diagnosticsHeight = Math.min(420, Math.max(180, Math.round(api.height * 0.36)));
+  const mainWidth = Math.max(240, api.width - navigationWidth - inspectorWidth);
 
   api.getPanel('scenes')?.api.setSize({ width: navigationWidth });
   api.getPanel('entities')?.api.setSize({ width: navigationWidth });
@@ -2450,7 +2450,7 @@ function addInspectorDockPanel(api: DockviewApi, inspector: ComponentInspectorPa
     id: inspector.id,
     title: formatInspectorPanelTitle(inspector),
     component: 'inspector',
-    initialWidth: 380,
+    initialWidth: 312,
     params: {
       inspectorId: inspector.id,
     },
